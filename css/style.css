@@ -1,0 +1,592 @@
+        :root {
+            --accent: #ff0000;
+            /* Racing Red */
+            --accent-glow: rgba(255, 0, 0, 0.5);
+            --bg-dark: #050505;
+            --glass: rgba(20, 22, 25, 0.95);
+            --border: rgba(255, 255, 255, 0.05);
+            --carbon: radial-gradient(circle, #222 1px, transparent 1px), radial-gradient(circle, #222 1px, transparent 1px);
+            --text-main: #f0f0f0;
+            --text-muted: #666;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            overflow: hidden;
+            background-color: var(--bg-dark);
+            font-family: 'Inter', system-ui, sans-serif;
+            color: var(--text-main);
+            user-select: none;
+        }
+
+        #renderCanvas {
+            width: 100%;
+            height: 100%;
+            touch-action: none;
+            outline: none;
+        }
+
+        /* --- Premium Landing Overlay --- */
+        #landingOverlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(12, 14, 18, 0.6), #0a0b0d);
+            backdrop-filter: blur(25px);
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 1;
+            transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+            pointer-events: auto;
+        }
+
+        #landingOverlay::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%);
+            background-size: 100% 2px;
+            pointer-events: none;
+            z-index: 2001;
+        }
+
+        #landingOverlay.hidden {
+            opacity: 0;
+            transform: scale(1.1);
+            pointer-events: none;
+        }
+
+        .scan-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 68, 68, 0.15);
+            box-shadow: 0 0 15px rgba(255, 68, 68, 0.3);
+            animation: scanLoop 6s linear infinite;
+            z-index: 2001;
+            pointer-events: none;
+        }
+
+        @keyframes scanLoop {
+            from {
+                top: 0%;
+            }
+
+            to {
+                top: 100%;
+            }
+        }
+
+        .landing-content {
+            position: relative;
+            text-align: center;
+            z-index: 2002;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            background: rgba(0, 0, 0, 0.4);
+            padding: 40px 60px;
+            border-radius: 4px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .landing-logo {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 4rem;
+            line-height: 1;
+            font-weight: 800;
+            letter-spacing: -2px;
+            background: linear-gradient(135deg, #fff 30%, #555 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 5px;
+        }
+
+        .landing-subtitle {
+            font-size: 1rem;
+            color: #555;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .enter-btn {
+            background: rgba(255, 68, 68, 0.1);
+            border: 2px solid var(--accent);
+            color: #fff;
+            padding: 20px 60px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+            border-radius: 2px;
+        }
+
+        .enter-btn:hover {
+            background: var(--accent);
+            box-shadow: 0 0 40px var(--accent-glow);
+            color: #000;
+            transform: translateY(-2px);
+        }
+
+        .enter-btn::after {
+            content: "INITIALIZING SYSTEM...";
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 8px;
+            color: rgba(255, 255, 255, 0.5);
+            transition: bottom 0.3s;
+        }
+
+        .version-tag {
+            position: absolute;
+            bottom: 40px;
+            left: 40px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            color: #333;
+            line-height: 1.8;
+            text-transform: uppercase;
+        }
+
+        /* --- UI Dashboard --- */
+        #uiContainer {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            width: 320px;
+            background: var(--glass);
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 20px 20px;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            color: #eee;
+            font-family: 'Inter', sans-serif;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(20px);
+            transition: opacity 0.5s, transform 0.5s;
+            transform: translateY(20px);
+            opacity: 0;
+            pointer-events: none;
+            /* Initially hidden */
+            z-index: 100;
+        }
+
+        #uiContainer.visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .ui-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid rgba(255, 68, 68, 0.2);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        .ui-header h1 {
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: var(--accent);
+            text-transform: uppercase;
+            margin: 0 0 15px 0;
+        }
+
+        .slider-group {
+            margin-bottom: 20px;
+        }
+
+        .slider-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+            color: #aaa;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .slider-value {
+            color: #fff;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+        }
+
+        /* PREMIUM SLIDER STYLING */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+
+        input[type=range]:focus {
+            outline: none;
+        }
+
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+            transition: background 0.3s;
+        }
+
+        input[type=range]::-webkit-slider-thumb {
+            height: 16px;
+            width: 16px;
+            border-radius: 50%;
+            background: var(--accent);
+            cursor: pointer;
+            -webkit-appearance: none;
+            margin-top: -6px;
+            box-shadow: 0 0 10px var(--accent-glow);
+            border: 2px solid #000;
+            transition: transform 0.1s;
+        }
+
+        input[type=range]:active::-webkit-slider-thumb {
+            transform: scale(1.2);
+            background: #fff;
+        }
+
+        /* --- Stats Grid --- */
+        .system-status {
+            display: flex;
+            justify-content: space-between;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-family: 'JetBrains Mono', monospace;
+            color: #888;
+            margin-top: 15px;
+            border: 1px solid rgba(255, 68, 68, 0.1);
+        }
+
+        .system-status span {
+            color: #fff;
+            font-weight: 600;
+        }
+
+        /* --- Visual Part Explorer Modal --- */
+        #explorerModal {
+            position: absolute;
+            top: 50%;
+            left: 30px;
+            transform: translateY(-50%) translateX(-350px);
+            width: 320px;
+            max-height: 80vh;
+            background: var(--glass);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(20px);
+            padding: 0;
+            border-radius: 12px;
+            color: #eee;
+            font-family: 'Inter', sans-serif;
+            z-index: 100;
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s;
+            opacity: 0;
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8);
+        }
+
+        #explorerModal.visible {
+            transform: translateY(-50%) translateX(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .explorer-header {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .explorer-content {
+            padding: 20px;
+            overflow-y: auto;
+            flex-grow: 1;
+        }
+
+        .explorer-footer {
+            padding: 15px 20px;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            font-size: 10px;
+            color: #444;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: rgba(0, 0, 0, 0.2);
+            padding-bottom: 15px;
+        }
+
+        .explorer-header h2 {
+            font-size: 14px;
+            color: var(--accent);
+            margin: 0;
+            letter-spacing: 2px;
+        }
+
+        .close-explorer {
+            color: #666;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 800;
+            transition: color 0.3s;
+        }
+
+        .close-explorer:hover {
+            color: #fff;
+        }
+
+        .part-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .explorer-item {
+            padding: 12px 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            cursor: pointer;
+            transition: background 0.2s, padding-left 0.2s;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .explorer-item:last-child {
+            border-bottom: none;
+        }
+
+        .explorer-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            padding-left: 20px;
+        }
+
+        .explorer-item.active {
+            background: rgba(255, 68, 68, 0.15);
+            border-color: var(--accent);
+        }
+
+        .item-name {
+            font-size: 11px;
+            color: #eee;
+            font-weight: 600;
+        }
+
+        .item-id {
+            font-size: 9px;
+            color: #555;
+            font-family: monospace;
+        }
+
+        /* --- Tachometer Styles --- */
+        .tacho-container {
+            position: relative;
+            width: 100%;
+            height: 250px;
+            /* Large tacho */
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #tachoCanvas {
+            width: 100%;
+            height: 100%;
+        }
+
+        .rpm-digital {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -10%);
+            text-align: center;
+            pointer-events: none;
+        }
+
+        .rpm-digital .value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 32px;
+            font-weight: 800;
+            color: #fff;
+            text-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+        }
+
+        .rpm-digital .label {
+            font-size: 10px;
+            color: var(--accent);
+            font-weight: 600;
+            letter-spacing: 2px;
+            margin-top: -5px;
+        }
+
+        /* --- Big Start Button --- */
+        .ignition-system {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        #ignitionBtn {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: #111;
+            border: 4px solid #222;
+            position: relative;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            transition: all 0.2s;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #ignitionBtn span {
+            font-size: 10px;
+            font-weight: 800;
+            color: #555;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        #ignitionBtn::after {
+            content: "ENGINE START";
+            font-size: 6px;
+            color: #444;
+            margin-top: 5px;
+        }
+
+        #ignitionBtn:active {
+            transform: scale(0.95);
+            background: #000;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.8);
+        }
+
+        /* Status LEDs */
+        .led-indicator {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #333;
+            margin: 2px 0;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+        }
+
+        .led-active {
+            background: var(--accent);
+            box-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        #phaseText {
+            display: block;
+            text-align: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 9px;
+            color: #444;
+            margin: 2px 0;
+            letter-spacing: 1px;
+        }
+
+        #ignitionBtn.active {
+            border-color: var(--accent);
+            box-shadow: 0 0 30px var(--accent-glow), inset 0 0 15px var(--accent-glow);
+        }
+
+        /* Hover Tooltip for 3D Parts */
+        #tooltip {
+            position: absolute;
+            background: rgba(10, 10, 10, 0.9);
+            border: 1px solid rgba(255, 68, 68, 0.3);
+            padding: 10px 15px;
+            border-radius: 4px;
+            color: #fff;
+            font-size: 12px;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.2s;
+            z-index: 1000;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            max-width: 200px;
+        }
+
+        #tooltip h3 {
+            margin: 0 0 5px 0;
+            font-size: 13px;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        #tooltip p {
+            margin: 0;
+            font-size: 11px;
+            color: #ccc;
+            line-height: 1.4;
+        }
+
+        #tooltip.visible {
+            opacity: 1;
+        }
+
+        /* --- DEBUG BUTTON --- */
+        .debug-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--accent);
+            padding: 10px 20px;
+            border-radius: 4px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            cursor: pointer;
+            z-index: 2005;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .debug-btn:hover {
+            background: var(--accent);
+            color: #000;
+            box-shadow: 0 0 15px var(--accent);
+            border-color: var(--accent);
+        }

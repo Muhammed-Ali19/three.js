@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>V8 Engine Core - Alpha Simulation</title>
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@500&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <canvas id="renderCanvas"></canvas>
+
+
+    <div id="landingOverlay">
+        <div class="scan-line"></div>
+        <div class="landing-content">
+            <div class="landing-hero">V8 CORE</div>
+            <div class="landing-subtitle">Digital Twin Simulation</div>
+            <button class="enter-btn" id="enterBtn"> Voir le model</button>
+        </div>
+    </div>
+
+
+    <div id="uiContainer">
+        <div class="header" style="margin-bottom: 20px;">
+            <div style="font-size: 8px; color: var(--accent); letter-spacing: 3px; font-weight: 800;">ENGINE MANAGEMENT
+            </div>
+            <h1 style="margin: 2px 0; font-size: 18px; letter-spacing: -0.5px;">V8 PERFORMANCE</h1>
+        </div>
+
+
+        <div class="tacho-container">
+            <canvas id="tachoCanvas"></canvas>
+            <div class="rpm-digital">
+                <div class="value" id="rpmValue">0</div>
+                <div class="label">RPM</div>
+            </div>
+
+        </div>
+
+        <div class="slider-group">
+            <div class="slider-label"><span>THROTTLE</span><span class="slider-value" id="throttleVal">0%</span></div>
+            <input type="range" id="throttleSlider" min="0" max="100" value="0">
+        </div>
+
+
+        <div
+            style="display: flex; justify-content: space-between; margin-bottom: 20px; background: rgba(0,0,0,0.3); padding: 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.05);">
+            <div style="text-align: center;">
+                <div style="font-size: 8px; color: #666; letter-spacing: 1px;">GEAR</div>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <button id="shiftDownBtn"
+                        style="background: rgba(255,255,255,0.1); border: none; color: white; border-radius: 4px; padding: 2px 8px; cursor: pointer; font-weight: bold;">-</button>
+                    <div id="gearValue"
+                        style="font-family: 'JetBrains Mono'; font-size: 24px; font-weight: 800; color: var(--accent);">
+                        N</div>
+                    <button id="shiftUpBtn"
+                        style="background: rgba(255,255,255,0.1); border: none; color: white; border-radius: 4px; padding: 2px 8px; cursor: pointer; font-weight: bold;">+</button>
+                </div>
+            </div>
+            <div
+                style="text-align: center; flex-grow: 1; border-left: 1px solid rgba(255,255,255,0.1); margin-left: 10px; padding-left: 10px;">
+                <div style="font-size: 8px; color: #666; letter-spacing: 1px;">SPEED</div>
+                <div style="font-family: 'JetBrains Mono'; font-size: 24px; font-weight: 800; color: #fff;"><span
+                        id="speedValue">0</span> <span style="font-size: 10px; color: #666;">KM/H</span></div>
+            </div>
+        </div>
+
+
+        <div class="ignition-system">
+            <div id="ignitionBtn">
+                <div class="btn-text">ENGINE</div>
+                <div class="btn-main">START</div>
+                <div class="btn-text">STOP</div>
+            </div>
+        </div>
+
+
+        <div class="stat-grid">
+            <div class="stat-item">
+                <div class="stat-label">PHASE</div>
+                <div class="stat-value" id="phaseText">STANDBY</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-label">TEMPÉRATURE MOTEUR</div>
+                <div class="stat-value" id="tempValue">22.0°C</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="partTooltip">
+        <div class="tooltip-header">COMPONENT_LEARNING_SCAN</div>
+        <div class="part-name">Nom de la pièce</div>
+        <div class="part-info-section">
+            <div class="info-label">Utility & Function</div>
+            <div class="part-function">Description de l'utilité...</div>
+        </div>
+        <div class="part-info-section">
+            <div class="info-label">Engineering Specs</div>
+            <div class="part-specs">Spécifications techniques...</div>
+        </div>
+    </div>
+
+
+    <!-- DEBUG TOOLS (Updated to trigger modal) -->
+    <button class="debug-btn" id="debugPartsBtn">🔍 EXPLORER PIÈCES</button>
+    <!-- CONFIGURATION -->
+    <script src="js/config.js"></script>
+    <!-- Babylon.js Components -->
+    <script src="https://cdn.babylonjs.com/babylon.js"></script>
+    <script src="https://cdn.babylonjs.com/loaders/babylonjs.loaders.min.js"></script>
+    <script src="https://cdn.babylonjs.com/gui/babylon.gui.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
