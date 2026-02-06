@@ -53,6 +53,55 @@ export const UIManager = {
     updateTacho: (rpm) => {
         const canvas = document.getElementById("tachoCanvas");
         if (canvas) UIManager.drawTacho(canvas.getContext("2d"), rpm);
+    },
+
+    selectPart: (mesh, state, x, y) => {
+        const tooltip = document.getElementById('partTooltip');
+        if (!tooltip) return;
+
+        // 1. Reset previous selection visual
+        if (state.trackedMesh && state.trackedMesh.material) {
+            state.trackedMesh.material.emissiveColor = new BABYLON.Color3(0, 0, 0);
+        }
+
+        // 2. Set new selection
+        state.trackedMesh = mesh;
+        if (!mesh) {
+            tooltip.classList.remove('visible');
+            return;
+        }
+
+        // 3. Find info and color from config.js
+        let info = null;
+        for (const [key, data] of Object.entries(partInfo)) {
+            if (mesh.name.toLowerCase().includes(key.toLowerCase())) {
+                info = data;
+                break;
+            }
+        }
+
+        if (info) {
+            // Apply highlight color from config.js
+            if (info.color && mesh.material) {
+                mesh.material.emissiveColor = BABYLON.Color3.FromHexString(info.color);
+            }
+
+            tooltip.querySelector('.part-name').textContent = info.name;
+            tooltip.querySelector('.part-function').textContent = info.desc;
+            tooltip.querySelector('.part-specs').textContent = "Model Specs: " + mesh.uniqueId;
+        } else {
+            tooltip.querySelector('.part-name').textContent = mesh.name;
+            tooltip.querySelector('.part-function').textContent = "Composant V8";
+            tooltip.querySelector('.part-specs').textContent = "ID: " + mesh.uniqueId;
+        }
+
+        // 4. Update Position if coordinates provided
+        if (x !== undefined && y !== undefined) {
+            tooltip.style.left = x + 'px';
+            tooltip.style.top = y + 'px';
+        }
+
+        tooltip.classList.add('visible');
     }
 };
 
@@ -70,8 +119,7 @@ export function initTooltipSystem(scene) {
             let info = null;
 
             for (const [key, data] of Object.entries(partInfo)) {
-                // Config partInfo uses exact mesh names as keys
-                if (pickResult.pickedMesh.name === key) {
+                if (pickResult.pickedMesh.name.toLowerCase().includes(key.toLowerCase())) {
                     info = data;
                     break;
                 }

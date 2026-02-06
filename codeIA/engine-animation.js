@@ -25,6 +25,10 @@ export function updateEngineAnimation(params) {
 
         scene.meshes.forEach(m => {
             if (!m.material || m.name === "__root__" || m.name.toLowerCase().includes("skybox")) return;
+
+            // SKIP thermal glow for the selected/tracked mesh to preserve its highlight color
+            if (GameState.trackedMesh && m === GameState.trackedMesh) return;
+
             const name = m.name.toLowerCase();
 
             if (name.includes("piston") || name.includes("cylinder") || name.includes("rod") ||

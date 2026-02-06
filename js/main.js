@@ -30,6 +30,7 @@ const GameState = {
     // Animation
     currentAngle: 0, explodeFactor: 0,
     targetExplodeFactor: 0, explorerState: 'IDLE',
+    trackedMesh: null, // For dynamic camera tracking
 
     // Objects
     currentModel: null,
@@ -87,10 +88,11 @@ const createScene = function () {
     UIManager.initTacho();
 
     // 5. Load Model
-    BABYLON.SceneLoader.ImportMesh("", "./models/", "animated_engine_v8.glb", scene, (meshes, ps, sk, ags) => {
-        GameState.currentModel = meshes[0];
-        GameState.currentModel.scaling.setAll(1.2); // Default scale
-        GameState.currentModel.position.y = -0.8;
+    BABYLON.SceneLoader.ImportMesh("", "models/", "animated_engine_v8.glb", scene, (meshes, ps, sk, ags) => {
+        const root = meshes[0];
+        GameState.currentModel = root;
+        root.scaling.setAll(1.2);
+        root.position.y = -0.8;
 
         GameState.currentAnimationGroups = ags;
         window.currentAnimationGroups = ags;
@@ -113,6 +115,15 @@ const createScene = function () {
 
         if (GameState.exhausts) GameState.exhausts.update(GameState.rpm);
         UIManager.updateTacho(GameState.rpm);
+
+        // Camera tracking for clicked parts
+        if (GameState.trackedMesh && scene.activeCamera) {
+            const center = GameState.trackedMesh.getBoundingInfo().boundingBox.centerWorld;
+            const lerpSpeed = 0.05;
+            scene.activeCamera.target.x += (center.x - scene.activeCamera.target.x) * lerpSpeed;
+            scene.activeCamera.target.y += (center.y - scene.activeCamera.target.y) * lerpSpeed;
+            scene.activeCamera.target.z += (center.z - scene.activeCamera.target.z) * lerpSpeed;
+        }
 
         // Final UI Updates that orchestrator handles directly
         const gearDisplay = document.getElementById("gearValue");

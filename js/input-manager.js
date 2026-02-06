@@ -1,3 +1,5 @@
+import { UIManager } from "./ui-manager.js";
+
 export const InputManager = {
     init: (scene, state, ui) => {
         const { shiftUpBtn, shiftDownBtn, ignitionBtn, throttleSlider, throttleVal } = ui;
@@ -77,5 +79,23 @@ export const InputManager = {
                 debugPartsBtn.textContent = isExploded ? "🔧 REMONTER MOTEUR" : "🔍 EXPLORER PIÈCES";
             };
         }
+
+        // Click to Focus on Parts
+        scene.onPointerDown = (evt, pickResult) => {
+            if (pickResult.hit && pickResult.pickedMesh && pickResult.pickedMesh.name !== "__root__") {
+                state.trackedMesh = pickResult.pickedMesh;
+                console.log("📍 Focus sur:", pickResult.pickedMesh.name);
+
+                // Show part info and HIGHLIGHT color from config.js via UIManager
+                if (UIManager && UIManager.selectPart) {
+                    UIManager.selectPart(pickResult.pickedMesh, state, evt.clientX, evt.clientY);
+                }
+            } else {
+                state.trackedMesh = null;
+                if (scene.activeCamera) {
+                    scene.activeCamera.setTarget(BABYLON.Vector3.Zero());
+                }
+            }
+        };
     }
 };
