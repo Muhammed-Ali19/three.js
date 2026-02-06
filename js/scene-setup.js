@@ -3,7 +3,7 @@ export function setupScene(scene, canvas) {
     const skyboxMaterial = new BABYLON.StandardMaterial("skyboxMat", scene);
     skyboxMaterial.backFaceCulling = false;
     skyboxMaterial.disableLighting = true;
-    skyboxMaterial.emissiveColor = new BABYLON.Color3(0.95, 0.95, 0.95); // White walls
+    skyboxMaterial.emissiveColor = new BABYLON.Color3(0.95, 0.95, 0.95);
     skybox.material = skyboxMaterial;
     skybox.infiniteDistance = true;
 

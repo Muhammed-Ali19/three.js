@@ -1,19 +1,14 @@
-// --- CONFIGURATION ---
-
-// V8 Firing Order: 1-8-4-3-6-5-7-2 (classic cross-plane V8)
-// Converted to crankshaft angles (90° intervals)
 export const V8FiringOrder = [1, 8, 4, 3, 6, 5, 7, 2];
-export const FiringOffsets = [0, 630, 270, 450, 540, 90, 360, 180]; // Angles pour chaque cylindre
+export const FiringOffsets = [0, 630, 270, 450, 540, 90, 360, 180];
 
-// Paramètres mécaniques du V8 (en unités du modèle)
-const STROKE = 0.4; // Course du piston (amplitude du mouvement)
-const CONNECTING_ROD_LENGTH = 0.6; // Longueur de la bielle
+const STROKE = 0.4;
+const CONNECTING_ROD_LENGTH = 0.6;
 
 export const gearRatios = [0, 2.15, 1.35, 0.92, 0.68, 0.52, 0.43];
 const finalDrive = 3.5;
 const tireCircumference = 2.0;
 
-// V8 Parts Info (Ludic Mode)
+// V8 Parts Info
 export const partInfo = {
     // Bloc moteur
     "Cube_116_0": { name: "Bloc Moteur", desc: "Structure principale du moteur V8", color: "#FF0000" },

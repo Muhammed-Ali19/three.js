@@ -1,66 +1,39 @@
-# V8 Engine Core - Alpha Simulation
+# V8 Engine Core - Simulation Alpha
 
-A high-fidelity, real-time 3D V8 engine simulation built with **Babylon.js**. This project features a modular architecture, realistic physics, and interactive component discovery.
+Une simulation interactive de moteur V8 haute fidélité développée avec **Babylon.js**. Ce projet offre une immersion technique complète grâce à une physique réaliste et une architecture modulaire.
 
-![Engine Preview](https://github.com/user-attachments/assets/v8_preview_placeholder)
+## 🚀 Fonctionnalités principales
 
-## 🚀 Key Features
+### ⚙️ Physique & Mécanique
+- **Cycle 4 Temps** : Visualisation synchronisée des phases d'admission, compression, explosion et échappement.
+- **Transmission Réaliste** : Boîte de vitesses à 6 rapports avec simulation de couple et de régime (RPM).
+- **Phénomènes Thermiques** : Gestion de la température moteur et lueur thermique dynamique des composants.
 
-- **Modular Orchestration**: Refactored architecture for scalability and clean code separation.
-- **Dynamic Physics**: Realistic RPM response, gear-dependent torque curves, and 6-speed transmission simulation.
-- **Interactive Discovery**: 
-  - **Learning Scan**: Click on any engine part to focus the camera and see its technical utility.
-  - **Component Explorer**: Blow apart the engine to visualize internal components like pistons, crankshaft, and camshafts.
-- **Visual Excellence**:
-  - **Premium UI**: Modern digital-sport tachometer (Porshe style).
-  - **Thermal Glow**: Components heat up dynamically based on RPM and load.
-  - **Exhaust Particles**: Real-time exhaust smoke synchronization.
-- **Mechanical Realism**: 4-stroke cycle visualization (Intake, Compression, Power, Exhaust) with synchronized valve and piston movement.
+### 🔍 Interaction & Apprentissage
+- **Learning Scan** : Passez la souris sur les composants pour obtenir des informations techniques détaillées.
+- **Explorateur de Pièces** : Vue éclatée (explosion) du moteur pour analyser le vilebrequin, les pistons et les arbres à cames.
+- **Caméra Libre** : Focus automatique sur les pièces sélectionnées avec liberté de mouvement totale pour l'observation.
 
-## 🛠 Technology Stack
+### 🎨 Rendu Visuel
+- **Interface Premium** : Tableau de bord numérique moderne avec tachymètre style "Sport".
+- **Système d'Échappement** : Simulation de fumée et de particules synchronisée au régime moteur.
+- **Rendu PBR** : Matériaux et éclairage studio pour un rendu réaliste des métaux.
 
-- **Core**: Vanilla JavaScript (ES6 Modules)
-- **3D Engine**: [Babylon.js](https://www.babylonjs.com/)
-- **Visuals**: GLB 3D Models, PBR Materials, Bloom Post-processing.
-- **Styling**: Vanilla CSS with futuristic dark aesthetic.
+## 🎮 Commandes
 
-## 📂 Project Structure
+| Action | Commande |
+| :--- | :--- |
+| **Accélération** | `Espace` |
+| **Rapport Supérieur** | `Flèche Haut` |
+| **Rétrograder** | `Flèche Bas` |
+| **Interaction Pièce** | `Clic` ou `Survol` |
+| **Allumage** | Bouton `ENGINE` |
 
-```text
-├── index.html          # Entry point (Landing redirect)
-├── v8.html             # Main simulation page
-├── css/
-│   └── style.css       # Premium UI styles
-├── js/
-│   ├── main.js             # Orchestrator (Central GameState)
-│   ├── scene-setup.js      # Lighting, Camera, Environment
-│   ├── ui-manager.js       # Tacho, Tooltips, Labels
-│   ├── input-manager.js    # Keyboard & Pointer controls
-│   ├── intro-sequence.js   # Cinematic intro animations
-│   ├── visual-effects.js   # Post-processing & Bloom
-│   └── config.js           # Constants & Part Data
-├── codeIa/
-│   ├── v8-hierarchy.js     # Part identification logic
-│   ├── physics-simulation.js# Engine physics (Torque/RPM)
-│   ├── engine-animation.js # GLB sync & Thermal effects
-│   └── exhaust-system.js   # Particle systems
-└── models/
-    └── animated_engine_v8.glb # 3D Model Asset
-```
+## 🔧 Installation
 
-## 🎮 Controls
-
-- **[Space]**: Throttle (Accelerate)
-- **[Arrow Up]**: Shift Up
-- **[Arrow Down]**: Shift Down
-- **[Mouse Click]**: Focus on part / View technical info
-- **[ENGINE Button]**: Start / Stop ignition
-
-## 🔧 Installation & Usage
-
-1. Clone the repository.
-2. Serve the directory using a local web server (e.g., Live Server, Python HTTP server).
-3. Open `index.html` in a modern browser.
+1. Clonez le projet.
+2. Lancez un serveur local (ex: extension VS Code *Live Server*).
+3. Ouvrez `index.html` ou `v8.html`.
 
 ---
-*Created as part of the V8 Performance Digital Twin Project.*
+*Projet V8 Performance Digital Twin.*

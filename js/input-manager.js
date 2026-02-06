@@ -28,14 +28,14 @@ export const InputManager = {
             }
         };
 
-        // Click Handlers
+
         if (shiftUpBtn) shiftUpBtn.onclick = () => changeGear(1);
         if (shiftDownBtn) shiftDownBtn.onclick = () => changeGear(-1);
 
         if (ignitionBtn) {
             ignitionBtn.onclick = () => {
                 if (!state.isEngineRunning && !state.isCranking) {
-                    // Ignition sequence
+
                     state.isCranking = true;
                     state.targetRpm = 1200;
                     ignitionBtn.classList.add("cranking");
@@ -52,7 +52,7 @@ export const InputManager = {
             };
         }
 
-        // Keys
+
         window.addEventListener("keydown", (e) => {
             if (e.code === "Space") state.throttle = 1.0;
             if (e.key === "ArrowUp") { e.preventDefault(); changeGear(1); }
@@ -60,7 +60,7 @@ export const InputManager = {
         });
         window.addEventListener("keyup", (e) => { if (e.code === "Space") state.throttle = 0.0; });
 
-        // Throttle Slider
+
         if (throttleSlider) {
             throttleSlider.oninput = (e) => {
                 state.throttle = e.target.value / 100;
@@ -68,7 +68,7 @@ export const InputManager = {
             };
         }
 
-        // Explorer Button (Explosion)
+
         const debugPartsBtn = document.getElementById("debugPartsBtn");
         if (debugPartsBtn) {
             let isExploded = false;
@@ -80,16 +80,16 @@ export const InputManager = {
             };
         }
 
-        // Click to Focus on Parts
+
         scene.onPointerDown = (evt, pickResult) => {
             if (pickResult.hit && pickResult.pickedMesh && pickResult.pickedMesh.name !== "__root__") {
-                // Focus camera ONCE on click (Center on part)
+
                 if (scene.activeCamera) {
                     const center = pickResult.pickedMesh.getBoundingInfo().boundingBox.centerWorld;
                     scene.activeCamera.setTarget(center);
                 }
 
-                // Show part info and HIGHLIGHT color from config.js via UIManager
+
                 if (UIManager && UIManager.selectPart) {
                     UIManager.selectPart(pickResult.pickedMesh, state, evt.clientX, evt.clientY);
                 }
@@ -98,7 +98,7 @@ export const InputManager = {
                 if (scene.activeCamera) {
                     scene.activeCamera.setTarget(BABYLON.Vector3.Zero());
                 }
-                // Hide tooltip if clicking void
+
                 if (UIManager && UIManager.selectPart) {
                     UIManager.selectPart(null, state);
                 }

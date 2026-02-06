@@ -17,22 +17,20 @@ const canvas = document.getElementById("renderCanvas");
 const engine = new BABYLON.Engine(canvas, true, { antialias: true, stencil: true });
 
 const GameState = {
-    // Engine
+
     rpm: 0, targetRpm: 0, throttle: 0.0,
     isEngineRunning: false, isCranking: false, crankingTimer: 0,
     engineTemp: 22.0, ambientTemp: 22.0,
 
-    // Physics
     currentGear: 0, currentSpeed: 0,
     isShifting: false, clutchValue: 1.0,
     reEngageTimer: 0, lastShiftWasDown: false,
 
-    // Animation
     currentAngle: 0, explodeFactor: 0,
     targetExplodeFactor: 0, explorerState: 'IDLE',
-    trackedMesh: null, // For dynamic camera tracking
+    trackedMesh: null,
 
-    // Objects
+
     currentModel: null,
     currentAnimationGroups: [],
     animatedMeshes: new Set(),
@@ -41,17 +39,15 @@ const GameState = {
     crankshaftParts: [],
     camshaftParts: [],
 
-    // Systems
     exhausts: null,
-    cinematicPipeline: null, // Visuals integration
+    cinematicPipeline: null,
 
-    // Config
+
     animationStartFrame: 0,
     animationLoopFrame: 101,
     gearRatios, V8FiringOrder, FiringOffsets
 };
 
-// Global Exports
 window.initialPositions = GameState.initialPositions;
 window.animatedMeshes = GameState.animatedMeshes;
 window.cylinderSets = GameState.cylinderSets;
@@ -62,14 +58,13 @@ window.currentAnimationGroups = GameState.currentAnimationGroups;
 const createScene = function () {
     const scene = new BABYLON.Scene(engine);
 
-    // 1. Setup Environment
     setupScene(scene, canvas);
 
-    // 2. Visual Effects
+
     const visuals = initVisualEffects(scene);
     GameState.cinematicPipeline = visuals.pipeline;
 
-    // 3. UI Entities
+
     const ui = {
         shiftUpBtn: document.getElementById("shiftUpBtn"),
         shiftDownBtn: document.getElementById("shiftDownBtn"),
@@ -82,19 +77,19 @@ const createScene = function () {
         uiContainer: document.getElementById("uiContainer")
     };
 
-    // 4. Input & Intro
+
     InputManager.init(scene, GameState, ui);
     IntroSequence.init(scene, canvas, GameState, ui);
     UIManager.initTacho();
 
-    // 5. Load Model
+
     console.log("🚀 Starting model loading from ./models/animated_engine_v8.glb");
     BABYLON.SceneLoader.ImportMesh("", "./models/", "animated_engine_v8.glb", scene, (meshes, ps, sk, ags) => {
         console.log("✅ Model loaded successfully!", meshes.length, "meshes found");
         const root = meshes[0];
         GameState.currentModel = root;
 
-        // Ensure standard visibility
+
         root.scaling.setAll(1.2);
         root.position = new BABYLON.Vector3(0, -0.8, 0);
 
@@ -113,7 +108,7 @@ const createScene = function () {
         console.error("❌ Failed to load model:", message, exception);
     });
 
-    // 6. Loop
+
     scene.onBeforeRenderObservable.add(() => {
         const dt = engine.getDeltaTime() / 1000;
         updatePhysicsSimulation({ GameState, dt, gearRatios, scene });
@@ -122,7 +117,7 @@ const createScene = function () {
         if (GameState.exhausts) GameState.exhausts.update(GameState.rpm);
         UIManager.updateTacho(GameState.rpm);
 
-        // Final UI Updates that orchestrator handles directly
+
         const gearDisplay = document.getElementById("gearValue");
         if (gearDisplay) {
             gearDisplay.innerText = GameState.currentGear === 0 ? "N" : GameState.currentGear;
@@ -133,7 +128,6 @@ const createScene = function () {
         const tempDisplay = document.getElementById("tempValue");
         if (tempDisplay) tempDisplay.innerText = GameState.engineTemp.toFixed(1) + "°C";
 
-        // Logic for Phase text
         if (ui.phaseText) {
             if (GameState.rpm > 0) {
                 const phase = (GameState.currentAngle % 720);

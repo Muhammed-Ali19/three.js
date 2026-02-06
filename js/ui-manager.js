@@ -18,14 +18,14 @@ export const UIManager = {
         const centerY = h / 2;
         const radius = 95;
 
-        // 1. Outer Ring / Glow
+
         ctx.beginPath();
         ctx.arc(centerX, centerY, radius - 2, Math.PI * 0.75, Math.PI * 2.25);
         ctx.strokeStyle = "rgba(255, 255, 255, 0.05)";
         ctx.lineWidth = 10;
         ctx.stroke();
 
-        // 2. Scale Numbers & Ticks
+
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.font = "800 12px 'JetBrains Mono'";
@@ -34,7 +34,7 @@ export const UIManager = {
             const angle = Math.PI * 0.75 + (i / 8) * Math.PI * 1.5;
             const isRedline = i >= 7;
 
-            // Major Ticks
+
             ctx.beginPath();
             ctx.lineWidth = isRedline ? 3 : 2;
             ctx.strokeStyle = isRedline ? "#ff3300" : "rgba(255,255,255,0.4)";
@@ -42,12 +42,12 @@ export const UIManager = {
             ctx.lineTo(centerX + Math.cos(angle) * (radius - 18), centerY + Math.sin(angle) * (radius - 18));
             ctx.stroke();
 
-            // Numbers
+
             const txtRadius = radius - 32;
             ctx.fillStyle = isRedline ? "#ff3300" : "rgba(255,255,255,0.8)";
             ctx.fillText(i, centerX + Math.cos(angle) * txtRadius, centerY + Math.sin(angle) * txtRadius);
 
-            // Minor Ticks
+
             if (i < 8) {
                 for (let j = 1; j < 5; j++) {
                     const subAngle = angle + (j / 4) * (Math.PI * 1.5 / 8);
@@ -61,7 +61,7 @@ export const UIManager = {
             }
         }
 
-        // 3. Digital Glass Center
+
         const gradient = ctx.createRadialGradient(centerX, centerY, 0, centerX, centerY, 50);
         gradient.addColorStop(0, "rgba(30,30,35,0.9)");
         gradient.addColorStop(1, "rgba(10,10,12,0.95)");
@@ -73,21 +73,21 @@ export const UIManager = {
         ctx.lineWidth = 1;
         ctx.stroke();
 
-        // 4. "RPM x 1000" Label
+
         ctx.font = "800 8px 'JetBrains Mono'";
         ctx.fillStyle = "var(--accent)";
         ctx.fillText("RPM x 1000", centerX, centerY + 30);
 
-        // 5. Digital Readout in center
+
         ctx.font = "800 24px 'JetBrains Mono'";
         ctx.fillStyle = "#fff";
         ctx.fillText(Math.round(rpm), centerX, centerY);
 
-        // 6. Needle
-        const rpmRatio = Math.min(rpm / 8000, 1.1); // Allow slightly over redline for effect
+
+        const rpmRatio = Math.min(rpm / 8000, 1.1);
         const needleAngle = Math.PI * 0.75 + rpmRatio * Math.PI * 1.5;
 
-        // Needle Glow
+
         ctx.shadowBlur = 15;
         ctx.shadowColor = "#ff3300";
         ctx.beginPath();
@@ -98,7 +98,7 @@ export const UIManager = {
         ctx.lineTo(centerX + Math.cos(needleAngle) * (radius - 8), centerY + Math.sin(needleAngle) * (radius - 8));
         ctx.stroke();
 
-        // Needle Center Cap
+
         ctx.shadowBlur = 0;
         ctx.beginPath();
         ctx.arc(centerX, centerY, 6, 0, Math.PI * 2);
@@ -115,19 +115,19 @@ export const UIManager = {
         const tooltip = document.getElementById('partTooltip');
         if (!tooltip) return;
 
-        // 1. Reset previous selection visual
+
         if (state.trackedMesh && state.trackedMesh.material) {
             state.trackedMesh.material.emissiveColor = new BABYLON.Color3(0, 0, 0);
         }
 
-        // 2. Set new selection
+
         state.trackedMesh = mesh;
         if (!mesh) {
             tooltip.classList.remove('visible');
             return;
         }
 
-        // 3. Find info and color from config.js
+
         let info = null;
         for (const [key, data] of Object.entries(partInfo)) {
             if (mesh.name.toLowerCase().includes(key.toLowerCase())) {
@@ -137,7 +137,7 @@ export const UIManager = {
         }
 
         if (info) {
-            // Apply highlight color from config.js
+
             if (info.color && mesh.material) {
                 mesh.material.emissiveColor = BABYLON.Color3.FromHexString(info.color);
             }
@@ -151,7 +151,7 @@ export const UIManager = {
             tooltip.querySelector('.part-specs').textContent = "ID: " + mesh.uniqueId;
         }
 
-        // 4. Update Position if coordinates provided
+
         if (x !== undefined && y !== undefined) {
             tooltip.style.left = x + 'px';
             tooltip.style.top = y + 'px';
@@ -209,6 +209,5 @@ export function initTooltipSystem(scene) {
 }
 
 export function initInteractiveLabels(scene, meshes) {
-    // Labels logic was minimal in monolithic, can be expanded later
     console.log("Interactive Labels Initialized (Placeholder)");
 }
