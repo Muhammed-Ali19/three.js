@@ -88,11 +88,15 @@ const createScene = function () {
     UIManager.initTacho();
 
     // 5. Load Model
-    BABYLON.SceneLoader.ImportMesh("", "models/", "animated_engine_v8.glb", scene, (meshes, ps, sk, ags) => {
+    console.log("🚀 Starting model loading from ./models/animated_engine_v8.glb");
+    BABYLON.SceneLoader.ImportMesh("", "./models/", "animated_engine_v8.glb", scene, (meshes, ps, sk, ags) => {
+        console.log("✅ Model loaded successfully!", meshes.length, "meshes found");
         const root = meshes[0];
         GameState.currentModel = root;
+
+        // Ensure standard visibility
         root.scaling.setAll(1.2);
-        root.position.y = -0.8;
+        root.position = new BABYLON.Vector3(0, -0.8, 0);
 
         GameState.currentAnimationGroups = ags;
         window.currentAnimationGroups = ags;
@@ -105,6 +109,8 @@ const createScene = function () {
         if (window.shadowGenerator) {
             meshes.forEach(m => { if (m.name !== "__root__") window.shadowGenerator.addShadowCaster(m); });
         }
+    }, null, (scene, message, exception) => {
+        console.error("❌ Failed to load model:", message, exception);
     });
 
     // 6. Loop
@@ -116,15 +122,6 @@ const createScene = function () {
         if (GameState.exhausts) GameState.exhausts.update(GameState.rpm);
         UIManager.updateTacho(GameState.rpm);
 
-        // Camera tracking for clicked parts
-        if (GameState.trackedMesh && scene.activeCamera) {
-            const center = GameState.trackedMesh.getBoundingInfo().boundingBox.centerWorld;
-            const lerpSpeed = 0.05;
-            scene.activeCamera.target.x += (center.x - scene.activeCamera.target.x) * lerpSpeed;
-            scene.activeCamera.target.y += (center.y - scene.activeCamera.target.y) * lerpSpeed;
-            scene.activeCamera.target.z += (center.z - scene.activeCamera.target.z) * lerpSpeed;
-        }
-
         // Final UI Updates that orchestrator handles directly
         const gearDisplay = document.getElementById("gearValue");
         if (gearDisplay) {
@@ -133,8 +130,6 @@ const createScene = function () {
         }
         const speedDisplay = document.getElementById("speedValue");
         if (speedDisplay) speedDisplay.innerText = Math.round(GameState.currentSpeed);
-        const rpmDisplay = document.getElementById("rpmValue");
-        if (rpmDisplay) rpmDisplay.innerText = Math.round(GameState.rpm);
         const tempDisplay = document.getElementById("tempValue");
         if (tempDisplay) tempDisplay.innerText = GameState.engineTemp.toFixed(1) + "°C";
 

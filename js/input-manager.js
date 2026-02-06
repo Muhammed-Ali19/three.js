@@ -83,8 +83,11 @@ export const InputManager = {
         // Click to Focus on Parts
         scene.onPointerDown = (evt, pickResult) => {
             if (pickResult.hit && pickResult.pickedMesh && pickResult.pickedMesh.name !== "__root__") {
-                state.trackedMesh = pickResult.pickedMesh;
-                console.log("📍 Focus sur:", pickResult.pickedMesh.name);
+                // Focus camera ONCE on click (Center on part)
+                if (scene.activeCamera) {
+                    const center = pickResult.pickedMesh.getBoundingInfo().boundingBox.centerWorld;
+                    scene.activeCamera.setTarget(center);
+                }
 
                 // Show part info and HIGHLIGHT color from config.js via UIManager
                 if (UIManager && UIManager.selectPart) {
@@ -94,6 +97,10 @@ export const InputManager = {
                 state.trackedMesh = null;
                 if (scene.activeCamera) {
                     scene.activeCamera.setTarget(BABYLON.Vector3.Zero());
+                }
+                // Hide tooltip if clicking void
+                if (UIManager && UIManager.selectPart) {
+                    UIManager.selectPart(null, state);
                 }
             }
         };

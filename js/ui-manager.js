@@ -16,38 +16,94 @@ export const UIManager = {
 
         const centerX = w / 2;
         const centerY = h / 2;
-        const radius = 90;
+        const radius = 95;
 
-        // Background
+        // 1. Outer Ring / Glow
         ctx.beginPath();
-        ctx.arc(centerX, centerY, radius + 10, 0, 2 * Math.PI);
-        ctx.fillStyle = "rgba(0,0,0,0.4)";
-        ctx.fill();
+        ctx.arc(centerX, centerY, radius - 2, Math.PI * 0.75, Math.PI * 2.25);
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.05)";
+        ctx.lineWidth = 10;
+        ctx.stroke();
 
-        // Graduation
-        ctx.strokeStyle = "rgba(255,255,255,0.2)";
-        ctx.lineWidth = 2;
+        // 2. Scale Numbers & Ticks
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.font = "800 12px 'JetBrains Mono'";
+
         for (let i = 0; i <= 8; i++) {
             const angle = Math.PI * 0.75 + (i / 8) * Math.PI * 1.5;
+            const isRedline = i >= 7;
+
+            // Major Ticks
             ctx.beginPath();
-            ctx.moveTo(centerX + Math.cos(angle) * radius, centerY + Math.sin(angle) * radius);
-            ctx.lineTo(centerX + Math.cos(angle) * (radius - 15), centerY + Math.sin(angle) * (radius - 15));
+            ctx.lineWidth = isRedline ? 3 : 2;
+            ctx.strokeStyle = isRedline ? "#ff3300" : "rgba(255,255,255,0.4)";
+            ctx.moveTo(centerX + Math.cos(angle) * (radius - 5), centerY + Math.sin(angle) * (radius - 5));
+            ctx.lineTo(centerX + Math.cos(angle) * (radius - 18), centerY + Math.sin(angle) * (radius - 18));
             ctx.stroke();
+
+            // Numbers
+            const txtRadius = radius - 32;
+            ctx.fillStyle = isRedline ? "#ff3300" : "rgba(255,255,255,0.8)";
+            ctx.fillText(i, centerX + Math.cos(angle) * txtRadius, centerY + Math.sin(angle) * txtRadius);
+
+            // Minor Ticks
+            if (i < 8) {
+                for (let j = 1; j < 5; j++) {
+                    const subAngle = angle + (j / 4) * (Math.PI * 1.5 / 8);
+                    ctx.beginPath();
+                    ctx.lineWidth = 1;
+                    ctx.strokeStyle = (i >= 7) ? "#ff330044" : "rgba(255,255,255,0.1)";
+                    ctx.moveTo(centerX + Math.cos(subAngle) * (radius - 5), centerY + Math.sin(subAngle) * (radius - 5));
+                    ctx.lineTo(centerX + Math.cos(subAngle) * (radius - 10), centerY + Math.sin(subAngle) * (radius - 10));
+                    ctx.stroke();
+                }
+            }
         }
 
-        // Needle
-        const rpmRatio = Math.min(rpm / 8000, 1);
+        // 3. Digital Glass Center
+        const gradient = ctx.createRadialGradient(centerX, centerY, 0, centerX, centerY, 50);
+        gradient.addColorStop(0, "rgba(30,30,35,0.9)");
+        gradient.addColorStop(1, "rgba(10,10,12,0.95)");
+        ctx.beginPath();
+        ctx.arc(centerX, centerY, 55, 0, Math.PI * 2);
+        ctx.fillStyle = gradient;
+        ctx.fill();
+        ctx.strokeStyle = "rgba(255,255,255,0.1)";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        // 4. "RPM x 1000" Label
+        ctx.font = "800 8px 'JetBrains Mono'";
+        ctx.fillStyle = "var(--accent)";
+        ctx.fillText("RPM x 1000", centerX, centerY + 30);
+
+        // 5. Digital Readout in center
+        ctx.font = "800 24px 'JetBrains Mono'";
+        ctx.fillStyle = "#fff";
+        ctx.fillText(Math.round(rpm), centerX, centerY);
+
+        // 6. Needle
+        const rpmRatio = Math.min(rpm / 8000, 1.1); // Allow slightly over redline for effect
         const needleAngle = Math.PI * 0.75 + rpmRatio * Math.PI * 1.5;
 
+        // Needle Glow
         ctx.shadowBlur = 15;
-        ctx.shadowColor = "rgba(255, 69, 0, 0.8)";
+        ctx.shadowColor = "#ff3300";
         ctx.beginPath();
         ctx.lineWidth = 4;
-        ctx.strokeStyle = "var(--accent)";
-        ctx.moveTo(centerX, centerY);
-        ctx.lineTo(centerX + Math.cos(needleAngle) * radius, centerY + Math.sin(needleAngle) * radius);
+        ctx.lineCap = "round";
+        ctx.strokeStyle = "#ff3300";
+        ctx.moveTo(centerX + Math.cos(needleAngle) * 10, centerY + Math.sin(needleAngle) * 10);
+        ctx.lineTo(centerX + Math.cos(needleAngle) * (radius - 8), centerY + Math.sin(needleAngle) * (radius - 8));
         ctx.stroke();
+
+        // Needle Center Cap
         ctx.shadowBlur = 0;
+        ctx.beginPath();
+        ctx.arc(centerX, centerY, 6, 0, Math.PI * 2);
+        ctx.fillStyle = "#ff3300";
+        ctx.fill();
     },
 
     updateTacho: (rpm) => {
