@@ -16,6 +16,31 @@ export function updateEngineAnimation(params) {
         }
     }
 
+    // 3. Thermal Glow
+    const engineTemp = GameState.engineTemp;
+    const hasHeat = engineTemp > 40;
+    if (hasHeat) {
+        const heatIntensity = Math.min((engineTemp - 40) / 45, 3.5);
+        const heatColor = new BABYLON.Color3(heatIntensity, heatIntensity * 0.1, 0);
+
+        scene.meshes.forEach(m => {
+            if (!m.material || m.name === "__root__" || m.name.toLowerCase().includes("skybox")) return;
+            const name = m.name.toLowerCase();
+
+            if (name.includes("piston") || name.includes("cylinder") || name.includes("rod") ||
+                name.includes("crank") || name.includes("exhaust") || name.includes("block")) {
+
+                if (m.material.emissiveColor) m.material.emissiveColor = heatColor;
+            }
+        });
+    } else {
+        scene.meshes.forEach(m => {
+            if (m.material && m.material.emissiveColor) {
+                m.material.emissiveColor = new BABYLON.Color3(0, 0, 0);
+            }
+        });
+    }
+
     // GLB Animations
     if (GameState.currentAnimationGroups.length > 0) {
         GameState.currentAnimationGroups.forEach(ag => {

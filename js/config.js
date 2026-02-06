@@ -2,29 +2,19 @@
 
 // V8 Firing Order: 1-8-4-3-6-5-7-2 (classic cross-plane V8)
 // Converted to crankshaft angles (90° intervals)
-const V8FiringOrder = [1, 8, 4, 3, 6, 5, 7, 2];
-const FiringOffsets = [0, 630, 270, 450, 540, 90, 360, 180]; // Angles pour chaque cylindre
+export const V8FiringOrder = [1, 8, 4, 3, 6, 5, 7, 2];
+export const FiringOffsets = [0, 630, 270, 450, 540, 90, 360, 180]; // Angles pour chaque cylindre
 
 // Paramètres mécaniques du V8 (en unités du modèle)
 const STROKE = 0.4; // Course du piston (amplitude du mouvement)
 const CONNECTING_ROD_LENGTH = 0.6; // Longueur de la bielle
 
-// GEARBOX & PHYSICS
-// Recalculated ratios for realistic RPM at speed:
-// Target: 6th gear @ 130 km/h = 2500 RPM
-// Neutral: 0
-// 1st: 2.15 -> ~50km/h @ 6500 RPM
-// 2nd: 1.35 -> ~80km/h @ 6500 RPM
-// 3rd: 0.92 -> ~115km/h @ 6500 RPM
-// 4th: 0.68 -> ~155km/h @ 6500 RPM
-// 5th: 0.52 -> ~200km/h @ 6500 RPM
-// 6th: 0.43 -> 2500 RPM @ 130 km/h (realistic highway cruising)
-const gearRatios = [0, 2.15, 1.35, 0.92, 0.68, 0.52, 0.43];
+export const gearRatios = [0, 2.15, 1.35, 0.92, 0.68, 0.52, 0.43];
 const finalDrive = 3.5;
 const tireCircumference = 2.0;
 
 // V8 Parts Info (Ludic Mode)
-const partInfo = {
+export const partInfo = {
     // Bloc moteur
     "Cube_116_0": { name: "Bloc Moteur", desc: "Structure principale du moteur V8", color: "#FF0000" },
 
@@ -70,8 +60,8 @@ const partInfo = {
     "Cylinder_002_126_0": { name: "Cylindre 8", desc: "Chambre de combustion", color: "#FF4444" },
 
     // Cache culbuteur
-    "Plane_008_168_0": { name: "Cache Culbuteur Gauche", desc: "Protection des culbuteurs", color: "#888888" },
-    "Plane_012_186_0": { name: "Cache Culbuteur Droit", desc: "Protection des culbuteurs", color: "#888888" },
+    "Plane_008_168_0": { name: "Cache Culbuteur Droit", desc: "Protection des culbuteurs", color: "#888888" },
+    "Plane_012_186_0": { name: "Cache Culbuteur Gauche", desc: "Protection des culbuteurs", color: "#888888" },
 
     // Galets tendeurs
     "Gear_003_22_0": { name: "Galet Tendeur 1", desc: "Maintient la tension de la courroie", color: "#FFAA00" },
